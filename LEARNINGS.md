@@ -1,0 +1,21 @@
+# Hill-Climb Learnings
+
+Concise, evidence-backed memory updated after each daily run.
+Read this and `RESULTS.tsv` before proposing a new hypothesis so you do not repeat failed experiments.
+
+## Benchmark Physics & Rules
+- Only `policy.py` (`decide(state: State) -> float`) may be edited. Never touch `evaluator/`.
+- Battery: `13.5 kWh` capacity, `±5.0 kW` max charge/discharge, `90%` round-trip efficiency (`~94.87%` one-way), `€0.025/kWh` wear cost on throughput.
+- Grid spread: exporting pays `sell_price = max(0, 0.72 * buy_price - 0.025)` — much less than importing (`buy_price`). Absorbing your own excess solar and offsetting your own evening load beats grid-to-grid churning unless price spreads are huge.
+- Risk penalty: running flat (`soc_pct < 5%`) during a tariff spike (`buy_price >= €0.28/kWh`) with net grid import incurs an extra `€0.12/kWh` penalty.
+- Year-2 (`val`) has shifted macro price levels and different weather/spike timing — avoid hardcoded calendar dates, magic days-of-year, or brittle static EUR thresholds.
+
+## Baseline Observations (2026-11-29)
+- **Baseline (`dev=223.13`, `val=137.92`):** Naive static `<0.11` / `>0.22` rule leaves huge gains on the table:
+  - Exports ~587 kWh/yr of cheap solar while the battery still has headroom.
+  - Runs flat during 281 peak-spike hours on `dev` (and 266 on `val`, costing €108/yr in risk penalties!).
+  - Charges ~319 kWh/yr from the grid in early morning right before sunny midday forecasts.
+  - Static price thresholds underperform on `val` because macro tariff regimes shift across years.
+
+## Experiment Log
+- *(Automated daily runs will append concise accepted/rejected findings below.)*

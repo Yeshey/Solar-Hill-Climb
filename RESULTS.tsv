@@ -1,0 +1,2 @@
+date	commit	dev_score	val_score	verdict	note
+2026-11-29	baseline	223.13	137.92	BASELINE	Day-0 naive static price thresholds (<0.11 charge 3kW, >0.22 discharge net load)
