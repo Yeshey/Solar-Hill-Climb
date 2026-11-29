@@ -38,11 +38,11 @@ Everything is already installed and pre-configured:
 - **NixOS service (`~/.setup/modules/services/hosting/t3code [N]/t3code.nix`):** `python3` is already added to `t3code`'s `PATH`, telemetry is disabled (`DO_NOT_TRACK=1`, `T3CODE_OTEL_SDK_DISABLED=true`), and `.t3` is persisted in `impermanence.nix`.
 
 ### Step-by-step pipeline
-1. **`prepare` (deterministic TS):** Resets working tree to clean `main`, verifies `evaluator/` SHA-256 hashes, reads current best `dev`/`val` scores from `RESULTS.tsv`, creates an isolated attempt branch.
+1. **`prepare` (deterministic TS):** Resets working tree to clean `main`, fast-forward syncs from `origin/main` (best-effort), verifies `evaluator/` SHA-256 hashes, reads current best `dev`/`val` scores from `RESULTS.tsv`, and creates an isolated attempt branch.
 2. **`propose` (`pi` / `omniroute/auto/best-free`):** Reads `RESULTS.tsv`, `LEARNINGS.md`, and `policy.py`, implements ONE focused improvement to `policy.py`, and tests against `dev`.
 3. **`evaluate` (deterministic TS + Python):** Asserts zero changes outside `policy.py`, re-verifies locked `evaluator/` SHA-256 hashes, runs `evaluator/run.py --split all --json`, and gates on `passed && dev_score > best_dev + 0.05 && val_score >= best_val`.
 4. **`audit` (fresh cross-provider agent — only if step 3 improved):** Reviews `git diff main -- policy.py` and metrics for overfitting, look-ahead bias, magic-date memorization, or reward hacking; returns `PASS` or `REJECT`.
-5. **`finalize` (deterministic TS):** Re-verifies `policy.py` hash; if `PASS`, commits the new `policy.py` + `RESULTS.tsv` + `LEARNINGS.md` to `main`; otherwise reverts `policy.py` and records the rejected attempt + lesson.
+5. **`finalize` (deterministic TS):** Re-verifies `policy.py` hash; if `PASS`, commits the new `policy.py` + `RESULTS.tsv` + `LEARNINGS.md` to `main` and pushes `origin/main`; otherwise reverts `policy.py`, records the rejected attempt + lesson, and pushes `origin/main`.
 
 ---
 
