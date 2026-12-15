@@ -20,3 +20,4 @@ Read this and `RESULTS.tsv` before proposing a new hypothesis so you do not repe
 ## Experiment Log
 - *(Automated daily runs will append concise accepted/rejected findings below.)*
 - **2026-12-14 [GUARDRAIL_VIOLATION] (dev=NA, val=NA):** Tried "A forecast-aware policy using rolling price percentiles (history+forecast), round-trip-efficiency/wear-adjusted spread checks, excess-solar absorption, a peak reserve floor, and solar-headroom-aware grid charging will generalize across price regimes better than static absolute thresholds.": Modified disallowed f
+- **2026-12-15 [GUARDRAIL_VIOLATION] (dev=NA, val=NA):** Tried "A receding-horizon DP over discretised SoC (1.35 kWh levels, up to 4 steps/hour) minimising forecast energy cost + wear + spike risk over the next 24h (actuals now + supplied forecasts), with efficiency/spread-correct hourly costs, a regime-adaptive terminal SoC value from the 60th percentile of forecast buy pri

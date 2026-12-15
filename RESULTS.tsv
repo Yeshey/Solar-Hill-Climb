@@ -1,3 +1,4 @@
 date	commit	dev_score	val_score	verdict	note
 2026-11-29	baseline	223.13	137.92	BASELINE	Day-0 naive static price thresholds (<0.11 charge 3kW, >0.22 discharge net load)
 2026-12-14	a49957f	NA	NA	GUARDRAIL_VIOLATION	A forecast-aware policy using rolling price percentiles (history+forecast), round-trip-efficiency/wear-adjusted spread checks, excess-solar absorption, a peak reserve floor, and so
+2026-12-15	37fda7d	NA	NA	GUARDRAIL_VIOLATION	A receding-horizon DP over discretised SoC (1.35 kWh levels, up to 4 steps/hour) minimising forecast energy cost + wear + spike risk over the next 24h (actuals now + supplied forec
