@@ -7,3 +7,4 @@ date	commit	dev_score	val_score	verdict	note
 2026-12-18	b2ab6ec	NA	NA	GUARDRAIL_VIOLATION	Incorporating local solar availability and a conservative reserve buffer (SoC) increases efficiency by avoiding grid churning for solar energy and reducing penalty risk. — Modified
 2026-12-19	a0ef5f3	NA	NA	GUARDRAIL_VIOLATION	Incorporating a forward-looking reserve buffer and solar forecast-aware grid charging significantly reduces peak-tariff risk penalties and prevents unnecessary grid-to-battery chur
 2026-12-20	1099bb2	NA	NA	GUARDRAIL_VIOLATION	Adaptive price percentiles from rolling history, solar forecast headroom awareness, and excess solar absorption generalize across price regimes better than static absolute threshol
+2026-12-21	4af38b8	NA	NA	GUARDRAIL_VIOLATION	By tightening the grid-charging forecast window (from 4h to 8h) and reducing sensitivity to solar forecasts when charging (from <1.0 to <2.0 kWh), we better avoid charging from the
